@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Local QA / browser cache / review screenshots
+.taste-skill/
+scroll-review/
+/1440desk.jpg
+/1440fields.jpg
+/390desk.jpg
+/390fields.jpg
+
+# Environment & logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
