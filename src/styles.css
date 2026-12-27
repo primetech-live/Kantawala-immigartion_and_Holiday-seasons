@@ -505,10 +505,7 @@ footer[id] {
 }
 
 /* Single visible Earth Globe (mobile: sphere cropped at bottom; desktop: horizon) */
-.ha-globe-desktop {
-  display: none;
-}
-.ha-globe-mobile {
+.ha-globe {
   display: block;
   left: 50%;
   bottom: -44%;
@@ -605,11 +602,13 @@ footer[id] {
 
 /* Holiday scenery shares the globe's coordinate system. On phones the
    sphere's opaque crest starts 4.3% below the top of its square image. */
-[data-art-scene="holidays"] .ha-globe-mobile {
+@media (max-width: 767px) {
+[data-art-scene="holidays"] .ha-globe {
   top: 69%;
   bottom: auto;
   width: 168%;
   transform: translate(-50%, -4.3%);
+}
 }
 [data-art-scene="holidays"] .ha-airplane {
   top: calc(67% - 32vw);
@@ -678,7 +677,7 @@ footer[id] {
   }
   /* The desktop horizon has 59px of sky above the crest in a 444px image.
      Keep the arc and the contact points proportional at every height. */
-  [data-art-scene="holidays"] .ha-globe-desktop,
+  [data-art-scene="holidays"] .ha-globe,
   .ha-holidays {
     top: auto;
     bottom: -8%;
@@ -855,7 +854,7 @@ footer[id] {
 
 @media (prefers-reduced-motion: no-preference) {
   .js .hero-art > :is(.ha-airport, .ha-sky-wash),
-  .js .ha-group > :not(.ha-globe),
+  .js .ha-group > :not(picture),
   .js .hero-copy,
   .js .hero-switcher {
     opacity: var(--hero-opacity, 1);
@@ -1283,45 +1282,75 @@ footer[id] {
 }
 
 /* Shared Inquiry Desk */
+.flight-loader:not([hidden]) {
+  position: fixed; inset: 0; z-index: 500; overflow: hidden;
+  background: linear-gradient(180deg,#effaff 0%,#fff 42%,#b8ddff 100%);
+}
+.intro-lockup { position:absolute; inset: 10% 0 38%; display:grid; place-items:center; }
+.intro-lockup img { grid-area:1/1; width:min(70vw,530px); max-height:35svh; object-fit:contain; }
+.intro-lockup .intro-ths { width:min(62vw,410px); opacity:0; }
+.intro-lockup .intro-both { width:min(51vw,240px); opacity:0; }
+.intro-world { position:absolute; inset:0; transform-origin:50% 180%; }
+.intro-world img { position:absolute; left:50%; translate:-50% 0; max-width:none; }
+.intro-earth { width:max(115vw,160svh); top:74%; }
+.intro-city, .intro-palace { bottom:19%; width:min(95vw,95svh); }
+@media (min-aspect-ratio: 1/1) {
+  .intro-city { bottom: 14%; }
+}
+.intro-world .intro-palace {
+  /* Keep centering independent of GSAP's animated horizontal translation. */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  translate: none;
+  width: min(74vw, 46svh);
+  /* The horizon's visible crest is 59px down in the 2172px-wide image. */
+  bottom: calc(26% - max(3.125vw, 4.35svh) - 2svh);
+  opacity: 0;
+}
+.intro-jet { position:absolute; top:46%; width:min(46vw,520px); left:0; opacity:0; filter:drop-shadow(0 16px 12px #10356b24); }
+.intro-skip {
+  position:absolute; top:max(20px,4svh); right:5%; padding:12px 18px; cursor:pointer;
+  background:#ffffffbf; border:1px solid #004aad33; border-radius:30px; color:var(--ki-indigo);
+}
+.flight-loader::after {
+  content:''; position:absolute; inset:0 0 auto; height:4px; transform-origin:left;
+  transform:scaleX(var(--elapsed,0)); background:linear-gradient(90deg,var(--ki-indigo),var(--ki-turquoise),var(--ths-royal),var(--ths-gold));
+}
 .inquiry-wrap {
-  overflow: clip;
-  background: linear-gradient(110deg, #071d54f5, #064392ce 65%, #115fbca8),
-    url('/assets/assets/shared/airport-background.png') center / cover;
+  overflow:clip;
+  background:linear-gradient(180deg,#f7fafa, #f4faffb8 43%, #eaf5ff99 72%,#f7fafa),
+    url('/assets/assets/shared/airport-background.webp') center / cover;
 }
 .inquiry-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7%;
-  align-items: center;
-  padding-block: clamp(56px, 6vw, 96px);
+  display:grid; grid-template-columns: 1fr .9fr; gap:9%; align-items:center;
+  padding-block:clamp(56px,7vw,104px);
 }
-.inquiry-intro { color: #eef8ff; }
-.desk-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: #a4eaff; margin: 0 0 22px; }
-.inquiry-intro h2 { font-size: clamp(52px, 6vw, 92px); color: white; line-height: .98; }
-.inquiry-intro h2 + p { max-width: 390px; line-height: 1.65; margin: 22px 0 0; }
-.inquiry-media { width: 66%; margin: 22px auto 0; }
-.inquiry-media img { width: 100%; filter: drop-shadow(0 14px 14px #03143760); }
-.inquiry-form-col {
-  min-width: 0;
-  padding: clamp(24px, 3.3vw, 50px);
-  background: #fff;
-  border-radius: 26px;
-  box-shadow: 0 22px 65px #00153733;
-}
-.wa-form { display: grid; gap: 21px; }
+.inquiry-intro { color:var(--ink-body); }
+.desk-label { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.14em; color:var(--ths-royal); margin:0 0 20px; }
+.inquiry-intro h2 { font-size:clamp(52px,5vw,78px); color:#0b1644; line-height:1; }
+.inquiry-intro h2 em { color:var(--ths-royal); }
+.inquiry-intro h2 + p { max-width:390px; line-height:1.65; margin:20px 0 0; }
+.inquiry-media { width:64%; margin:24px auto 0; }
+.inquiry-media img { width:100%; filter:drop-shadow(0 12px 12px #03143726); }
+.inquiry-form-col { min-width:0; }
+.inquiry-form-col .field :is(input,select) { background:#fffffff2; border-color:#bfd1e2; }
+.wa-form { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; }
 .wa-form .field { min-width: 0; }
-.wa-form .gold-rect-btn { display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 40px; white-space: normal; }
+.wa-form .gold-rect-btn { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 40px; white-space: normal; margin: 0; transition: background-color .2s; }
 .gold-rect-btn span { font-size: 19px; }
 .inquiry-form-col .inquiry-hint { text-align: center; margin-top: 20px; }
 .inquiry-hint a { color: var(--ths-royal); font-weight: 600; white-space: nowrap; }
-@media (max-width: 767px) {
-  .inquiry-card { grid-template-columns: 1fr; gap: 26px; padding-block: 40px; }
+@media (max-width: 850px) {
+  .inquiry-wrap .inquiry-card { grid-template-columns: minmax(0,1fr); gap: 22px; padding: 48px 6%; }
+
   .inquiry-intro { position: relative; }
-  .inquiry-intro h2 { font-size: clamp(40px, 10vw, 60px); }
+  .inquiry-intro h2 { font-size: clamp(34px, 10vw, 60px); }
   .inquiry-intro h2 + p { margin-top: 14px; font-size: 15px; }
-  .inquiry-media { position: absolute; width: 32%; top: 8px; right: 0; margin: 0; }
-  .inquiry-form-col { padding: 24px 18px; border-radius: 20px; }
+  .inquiry-media { position: absolute; width: 29%; top: 36px; right: 0; margin: 0; }
+
   .wa-form { gap: 16px; }
+  .wa-form .gold-rect-btn { font-size: 14px; padding-inline: 8px; }
 }
 .field {
   display: flex;
@@ -1678,10 +1707,7 @@ footer[id] {
 
     padding: clamp(200px, 21svh, 232px) 32px max(88px, 10svh);
   }
-  .ha-globe-mobile {
-    display: none;
-  }
-  .ha-globe-desktop {
+  .ha-globe {
     display: block;
     left: 50%;
     bottom: -10%;
@@ -2017,7 +2043,7 @@ footer[id] {
   border-radius: 0;
   padding: 0;
   background: linear-gradient(#f7fafa 0%, rgb(246 251 255 / 92%) 48%, rgb(218 237 255 / 54%)),
-    url('/assets/assets/shared/airport-background.png') center / cover;
+    url('/assets/assets/shared/airport-background.webp') center / cover;
 }
 #office .footer-top {
   width: 100%;

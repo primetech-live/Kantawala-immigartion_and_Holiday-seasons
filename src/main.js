@@ -106,16 +106,69 @@ if (heroScroll) {
 gsap.registerPlugin(ScrollTrigger);
 const motion = gsap.matchMedia();
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const loader = document.querySelector('.flight-loader');
+async function launchFlight() {
+  if (!loader || loader.hidden || !loader.isConnected) return;
+  const skip = loader.querySelector('.intro-skip');
+  const controller = new AbortController();
+  const options = {signal: controller.signal};
+  let intro;
+  await new Promise(resolve => {
+    const timeout = setTimeout(finish, 9500);
+    function finish() {
+      clearTimeout(timeout);
+      controller.abort();
+      intro?.kill();
+      loader.remove();
+      resolve();
+    }
+    skip.addEventListener('click', finish, options);
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' || event.key === 'Tab') finish();
+    }, options);
+    window.addEventListener('wheel', finish, options);
+    loader.addEventListener('touchmove', finish, options);
+    reducedMotion.addEventListener('change', finish, options);
+    const logos = Array.from(loader.querySelectorAll('.intro-lockup img'));
+    Promise.allSettled(logos.map(img => img.decode())).then(() => {
+      if (controller.signal.aborted) return;
+      intro = gsap.timeline({
+        defaults: {ease:'power2.inOut'},
+        onUpdate() {loader.style.setProperty('--elapsed', this.progress());},
+        onComplete: finish
+      });
+      intro.from('.intro-ki', {scale:.83, y:22, duration:.68, ease:'power3.out'})
+        .from('.intro-city', {yPercent:85, duration:1.15}, 0)
+        .from('.intro-earth', {yPercent:24, duration:1.15}, 0)
+        .fromTo('.intro-jet', {x:()=>-innerWidth*.6, y:'18vh', rotation:-7, opacity:1},
+          {x:()=>innerWidth*1.15, y:'-28vh', duration:1.55, ease:'power1.inOut'}, 2.15)
+        .to('.intro-ki', {clipPath:'inset(0% 0% 0% 100%)', opacity:0, duration:.58}, 2.68)
+        .to('.intro-city', {rotation:-18, xPercent:-95, opacity:0, duration:1.05}, 2.48)
+        .fromTo('.intro-palace', {rotation:18, xPercent:150}, {rotation:0,xPercent:0,opacity:1,duration:1.1}, 2.65)
+        .fromTo('.intro-ths', {clipPath:'inset(0% 100% 0% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)',opacity:1,duration:.72}, 2.97)
+        .to('.intro-ths', {scale:.65, opacity:0, duration:.55}, 5.86)
+        .to('.intro-palace', {yPercent:95, duration:.95}, 5.86)
+        .fromTo('.intro-both', {scale:.65}, {scale:1, opacity:1, duration:.75}, 6.14)
+        .to('.intro-world', {scale:1.16, duration:1.2}, 6.1)
+        .call(resolve, [], 7.3)
+        .fromTo(loader, {clipPath:'inset(0% 0% 0% 0%)'}, {clipPath:'inset(0% 0% 100% 0%)',duration:.8}, 7.3);
+    });
+  });
+}
+const flightReady = launchFlight();
 motion.add('(prefers-reduced-motion: no-preference)', () => {
-  const defaults = {duration: .9, ease: 'power2.out'};
-  if (window.scrollY < 20) {
-    gsap.timeline({ defaults })
+  const defaults = {duration: 1.32, ease: 'power2.out'};
+  if (window.scrollY < 20 && !location.hash) {
+    const entrance = gsap.timeline({ defaults, paused: true })
       .from('.nav-shell', { y: -16, opacity: 0 }, 0)
-      .from('.hero-earth', { yPercent: 8, opacity: 0, duration: 1.2, clearProps: 'transform,opacity' }, 0)
+      .from('.hero-earth', { yPercent: 14, opacity: 0, duration: 1.85, clearProps: 'transform,opacity' }, 0)
       .fromTo('.hero-copy h1', {clipPath: 'inset(0 0 100% 0)', y: 16}, {
         clipPath: 'inset(0 0 0% 0)', y: 0, clearProps: 'clipPath,transform'
       }, .08)
-      .from('.hero-lead, .hero-cta-row, .hero-switcher button', { y: 16, opacity: 0, stagger: .07, clearProps: 'transform,opacity' }, .25);
+      .from('.hero-lead, .hero-cta-row, .hero-switcher button', { y: 16, opacity: 0, stagger: .15, clearProps: 'transform,opacity' }, .46);
+    flightReady.finally(() => {
+      if (!reducedMotion.matches) entrance.play();
+    });
   }
 
 
@@ -126,13 +179,13 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
 
   // Scroll distance drives each timeline in both directions.
   const cleanups = [];
-  function stage(selector, compose, end = 'top 42%') {
+  function stage(selector, compose, end = 'top 32%') {
     gsap.utils.toArray(selector).forEach((root, index) => {
       const find = query => root.querySelectorAll(query);
       const tl = gsap.timeline({
         defaults: {ease: 'power1.inOut', duration: 1},
         scrollTrigger: {
-          trigger: root, start: 'top 96%', end, scrub: .28
+          trigger: root, start: 'top 95%', end, scrub: .85
         }
       });
       compose(tl, find, index, root);
@@ -145,12 +198,11 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
       cleanups.push(() => root.removeEventListener('focusin', finish));
     });
   }
-  const open = 'inset(0% 0% 0% 0% round 0px)';
-  function wipe(tl, nodes, at = 0, start = 'inset(0% 0% 100% 0% round 0px)') {
-    tl.fromTo(nodes, {clipPath: start}, {clipPath: open, stagger: .12}, at);
+  function rise(tl, nodes, at = 0) {
+    tl.fromTo(nodes, {y: 34, opacity: 0}, {y: 0, opacity: 1, stagger: .1, duration: .76}, at);
   }
   stage('.about-intro', (tl, q) => {
-    wipe(tl, q('.about-label, h2'));
+    rise(tl, q('.about-label, h2'));
     tl.from(q('.about-story'), {y: 60, opacity: 0}, .25);
   });
   stage('.about-bouquet', (tl, q) => {
@@ -161,49 +213,52 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
       .from(q('.bouquet-plane'), {xPercent: -95, yPercent: 75, opacity: 0}, .52);
   }, 'top 32%');
   stage('.portal-panel', (tl, q, i, root) => {
-    wipe(tl, root, 0, i ? 'inset(0% 0% 0% 96% round 24px)' : 'inset(0% 96% 0% 0% round 24px)');
+    tl.fromTo(root, {scale: .9, opacity: .15, transformOrigin: i ? 'right center' : 'left center'},
+      {scale: 1, opacity: 1, duration: .78});
     tl.fromTo(q('.portal-logo-wrap, .portal-desc, .portal-actions'),
-      {y: 42, opacity: 0}, {y: 0, opacity: 1, stagger: .17, duration: .8}, .14)
+      {y: 38, opacity: 0}, {y: 0, opacity: 1, stagger: .1, duration: .72}, 0)
       .fromTo(q('.portal-scene'), {yPercent: 65, opacity: 0},
         {yPercent: 0, opacity: 1, duration: .9}, .55);
   }, 'top 31%');
-  stage('.zone-header', (tl, q) => tl.from(q(':scope > *'), {y: 24, opacity: 0}), 'top 68%');
-  stage('.services-head, .fees-head, .journal-head', (tl,q) => wipe(tl, q(':scope > *')), 'top 60%');
+  stage('.zone-header', (tl, q) => tl.from(q(':scope > *'), {y: 24, opacity: 0}), 'top 54%');
+  stage('.services-head, .fees-head, .journal-head', (tl,q) => rise(tl, q(':scope > *')), 'top 46%');
   stage('.service-card', (tl, q, i) => {
     const beat = innerWidth >= 1024 ? .15 * i : 0;
     tl.from(q('.service-art'), {scale: .45, rotation: i % 2 ? 12 : -12, y: 60, opacity: 0}, beat);
-    wipe(tl, q('h3, p'), beat + .2);
+    rise(tl, q('h3, p'), beat + .2);
   });
   stage('.application-section', (tl,q, i, root) => {
-    wipe(tl, root, 0, 'inset(0% 16% 0% 16% round 60px)');
+    tl.fromTo(q('.obsidian-card'), {clipPath: 'inset(0% 16% 0% 16% round 60px)'},
+      {clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: .55});
     tl.from(q('.obsidian-arch img'), {scale: 1.23, duration: 1.55}, 0);
-    wipe(tl, q('h2'), .27);
+    rise(tl, q('h2'), .36);
   }, 'top 26%');
   stage('.feature-list li', (tl,q,i) => {
     const beat = innerWidth >= 768 ? i * .14 : 0;
     tl.from(q('svg'), {rotation: -38, scale: .25, opacity: 0}, beat)
       .from(q('h3, p'), {opacity: 0, y: 36, stagger: .16}, beat + .12);
-  }, 'top 59%');
+  }, 'top 43%');
   stage('.obsidian-top .pill-cta, .custom-trip', (tl,q,i,root) => {
     tl.from(root, {opacity: 0, y: 18});
-  }, 'top 70%');
+  }, 'top 55%');
   stage('.itineraries', (tl,q,i,root) => {
-    wipe(tl, root, 0, 'inset(0% 85% 0% 0% round 22px)');
-    tl.from(q('.trip-picker button'), {xPercent: -30, opacity: 0, stagger: .1}, 0)
+    tl.from(root, {scale: .92, opacity: .25}, 0);
+    tl.from(q('.trip-picker button'), {y: 24, opacity: 0, stagger: .1}, 0)
       .from(q('.trip-detail'), {xPercent: -12, opacity: 0}, .28);
-    wipe(tl, q('.pass-strip'), .36, 'inset(0% 100% 0% 0% round 0px)');
+    tl.from(q('.pass-code'), {scaleX: 0, transformOrigin: 'left'}, .36);
   });
   stage('.journal-grid', (tl,q) => {
     tl.from(q('.journal-item'), {y: 95, scale: .85, opacity: 0, stagger: .08});
   }, 'top 50%');
   stage('.inquiry-intro', (tl,q) => {
-    wipe(tl, q('.desk-label, h2, h2 + p'));
+    rise(tl, q('.desk-label, h2, h2 + p'));
     tl.from(q('.inquiry-media img'), {xPercent: -70, yPercent: 65, opacity: 0}, .18);
   }, 'top 56%');
   stage('.inquiry-form-col', (tl,q) => {
-    tl.from(q('.field, .gold-rect-btn, .inquiry-hint'), {y: 26, opacity: 0, stagger: .1});
+    tl.fromTo(q('.field, .gold-rect-btn, .inquiry-hint'), {y: 22, opacity: 0},
+      {y: 0, opacity: 1, stagger: .08});
   }, 'top 62%');
-  stage('.footer-intro', (tl,q) => wipe(tl, q(':scope > *')), 'clamp(top 48%)');
+  stage('.footer-intro', (tl,q) => rise(tl, q(':scope > *')), 'clamp(top 48%)');
   stage('.footer-col', (tl,q) => tl.from(q(':scope > *'), {opacity: 0, y: 35, stagger: .1}), 'clamp(top 55%)');
   stage('.footer-pills', (tl,q) => tl.from(q('a'), {opacity: 0, x: -36, stagger: .12}), 'clamp(top 65%)');
   stage('.footer-skyline', (tl,q) => tl.from(q('img'), {yPercent: 55, scale: 1.1, ease:'none'}), 'max');
@@ -323,7 +378,7 @@ motion.add('(min-width: 960px) and (min-height: 660px) and (prefers-reduced-moti
         return 'top ' + Math.min(108, Math.round(centeredTop - headerHeight)) + 'px';
       },
       end: () => '+=' + Math.max(1, galleryDistance()),
-      scrub: .38, invalidateOnRefresh: true, anticipatePin: 1,
+      scrub: .65, invalidateOnRefresh: true, anticipatePin: 1,
       onRefresh: updateGallery
     }
   });
