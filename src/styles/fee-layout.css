@@ -1,0 +1,56 @@
+.fees-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 24px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.fees-head .seg-toggle { grid-area: 1 / 2 / 3 / 3; }
+
+.fees-head .seg-btn { min-height: 44px; }
+
+.fees-sub { max-width: none; }
+
+.fees-section .fee-grid { grid-template-columns: 1fr; gap: 0; }
+
+.fees-section .fee-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22% 164px;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 40px);
+  background: transparent;
+  color: var(--ink-dark);
+  border: 0;
+  border-top: 1px solid #c6d6e3;
+  border-radius: 0;
+  padding: 28px 12px;
+}
+
+.fees-section .fee-card:last-child { border-bottom: 1px solid #c6d6e3; }
+
+.fees-section .fee-card:hover { background: #ecf4fd; transform: none; box-shadow: none; }
+
+#fee-panel-passport .fee-card { grid-template-columns: 1fr 1fr auto; }
+
+#fee-panel-passport .fee-label { color: var(--ink-dark); font-size: 18px; }
+
+#fee-panel-passport .fee-value { order: 1; color: var(--ki-indigo); margin: 0; font-size: 34px; }
+
+#fee-panel-passport .fee-rule { display: none; }
+
+#fee-panel-passport .fee-foot { min-height: 0; color: var(--ink-muted); }
+
+.fees-note { text-align: left; margin-inline: 0; }
+
+@media (max-width: 960px) {
+  .fees-head { grid-template-columns: 1fr; justify-items: start; }
+  .fees-head .seg-toggle { grid-area: auto; }
+  .fees-section .fee-card { grid-template-columns: minmax(0, 1fr) 150px; }
+}
+
+@media (max-width: 700px) {
+  .fees-section .fee-card { grid-template-columns: 1fr auto; padding: 26px 0; gap: 18px 10px; }
+  #fee-panel-passport .fee-card { grid-template-columns: 1fr auto; gap: 8px; }
+  #fee-panel-passport .fee-foot { grid-column: 1 / -1; grid-row: 2; }
+}

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-type="service" data-brand="all">
+<html lang="en" data-type="service">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="./Complete_Merger_Logo_Kit/Merger-Logo/01-Combined-Circular-Logo.webp" />
+    <link rel="icon" href="./images/brands/Merger-Logo/01-Combined-Circular-Logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2d2e8f" />
     <meta name="page-type" content="service" />
@@ -12,27 +12,21 @@
       name="description"
       content="Two specialist brands from one Vadodara desk: Kantawala Immigration (visas, study, PR, passports) and The Holiday Season (Canton Fair 2027, domestic and international holidays)."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&display=swap"
-      rel="stylesheet" media="print" onload="this.media='all'"
-    />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
     <div class="flight-loader" hidden>
       <div class="intro-world" aria-hidden="true">
-        <img class="intro-city" src="./assets/assets/immigration/corporate-skyline.webp" alt="" />
-        <img class="intro-palace" src="./assets/assets/holidays/taj-mahal.webp" alt="" />
-        <img class="intro-earth" src="./assets/assets/shared/earth-horizon.webp" alt="" />
+        <img class="intro-city" src="./images/immigration/corporate-skyline.webp" alt="" />
+        <img class="intro-palace" src="./images/holidays/taj-mahal.webp" alt="" />
+        <img class="intro-earth" src="./images/shared/earth-horizon.webp" alt="" />
       </div>
       <div class="intro-lockup">
-        <img class="intro-ki" src="./Complete_Merger_Logo_Kit/Kantawala-Immigration/02-Horizontal-Logo.webp" alt="Kantawala Immigration" fetchpriority="high" />
-        <img class="intro-ths" src="./Complete_Merger_Logo_Kit/The-Holiday-Season/01-Primary-Logo.webp" alt="The Holiday Season" fetchpriority="high" />
-        <img class="intro-both" src="./Complete_Merger_Logo_Kit/Merger-Logo/01-Combined-Circular-Logo.webp" alt="Kantawala Immigration and The Holiday Season" />
+        <img class="intro-ki" src="./images/brands/Kantawala-Immigration/02-Horizontal-Logo.webp" alt="Kantawala Immigration" fetchpriority="high" />
+        <img class="intro-ths" src="./images/brands/The-Holiday-Season/01-Primary-Logo.webp" alt="The Holiday Season" fetchpriority="high" />
+        <img class="intro-both" src="./images/brands/Merger-Logo/01-Combined-Circular-Logo.webp" alt="Kantawala Immigration and The Holiday Season" />
       </div>
-      <img class="intro-jet" src="./assets/assets/shared/airplane.webp" alt="" />
+      <img class="intro-jet" src="./images/shared/airplane.webp" alt="" />
       <button type="button" class="intro-skip">Skip intro →</button>
     </div>
     <script>
@@ -49,14 +43,14 @@
         <a class="brand-lockup" href="#home" aria-label="Kantawala Immigration and The Holiday Season Vadodara">
           <img
             class="nav-logo nav-logo-ki"
-            src="./Complete_Merger_Logo_Kit/Kantawala-Immigration/02-Horizontal-Logo.webp"
+            src="./images/brands/Kantawala-Immigration/02-Horizontal-Logo.webp"
             alt="Kantawala Immigration"
             height="34"
           />
           <span class="nav-brand-sep" aria-hidden="true"></span>
           <img
             class="nav-logo nav-logo-ths"
-            src="./Complete_Merger_Logo_Kit/The-Holiday-Season/01-Primary-Logo.webp"
+            src="./images/brands/The-Holiday-Season/01-Primary-Logo.webp"
             alt="The Holiday Season"
             height="36"
           />
@@ -112,49 +106,49 @@
     </header>
 
     <main id="main">
-      <!-- 1. ISOLATED TWO-SLIDE HERO (per IMPLEMENTATION_PROMPT.md — navigation sits above the hero) -->
+      <!-- Hero -->
       <div class="hero-scroll">
-      <section class="hero-section" id="home" data-active="holidays" tabindex="0" aria-labelledby="hero-title" aria-roledescription="carousel">
+      <section class="hero-section" id="home" data-active="immigration" tabindex="0" aria-labelledby="hero-title" aria-roledescription="carousel">
         <!-- Clipped Decorative Art Layer (all decorative imgs use alt="", pointer-events: none) -->
         <div class="hero-art" aria-hidden="true">
-          <img class="ha-airport" src="./assets/assets/shared/airport-background.webp" alt="" fetchpriority="high" />
+          <img class="ha-airport" src="./images/shared/airport-background.webp" alt="" fetchpriority="high" />
           <div class="ha-sky-wash"></div>
 
           <div class="hero-earth">
-          <div class="ha-group is-active" data-art-scene="holidays">
+          <div class="ha-group" data-art-scene="holidays">
           <picture>
-              <source media="(min-width: 768px)" srcset="./assets/assets/shared/earth-horizon.webp" />
-              <img class="ha-globe" src="./assets/assets/shared/earth-sphere.webp" alt="" fetchpriority="high" />
+              <source media="(min-width: 768px)" srcset="./images/shared/earth-horizon.webp" />
+              <img class="ha-globe" src="./images/shared/earth-sphere.webp" alt="" fetchpriority="high" />
             </picture>
 
           <!-- Shared atmosphere above the globe -->
-          <img class="ha-clouds" src="./assets/assets/shared/clouds.webp" alt="" />
-          <img class="ha-airplane" src="./assets/assets/shared/airplane.webp" alt="" />
+          <img class="ha-clouds" src="./images/shared/clouds.webp" alt="" />
+          <img class="ha-airplane" src="./images/shared/airplane.webp" alt="" />
 
           <!-- Slide A: Holidays -->
           <div class="ha-holidays">
-            <img class="ha-eiffel" src="./assets/assets/holidays/eiffel-tower.webp" alt="" />
-            <img class="ha-mandir" src="./assets/assets/holidays/ram-mandir.webp" alt="" />
-            <img class="ha-burj" src="./assets/assets/holidays/burj-khalifa.webp" alt="" />
-            <img class="ha-balloon" src="./assets/assets/holidays/hot-air-balloon.webp" alt="" />
-            <img class="ha-suitcase" src="./assets/assets/holidays/suitcase.webp" alt="" />
-            <img class="ha-sunglasses" src="./assets/assets/holidays/sunglasses.webp" alt="" />
-            <img class="ha-camera" src="./assets/assets/holidays/camera.webp" alt="" />
+            <img fetchpriority="low" class="ha-eiffel" src="./images/holidays/eiffel-tower.webp" alt="" />
+            <img fetchpriority="low" class="ha-mandir" src="./images/holidays/ram-mandir.webp" alt="" />
+            <img fetchpriority="low" class="ha-burj" src="./images/holidays/burj-khalifa.webp" alt="" />
+            <img fetchpriority="low" class="ha-balloon" src="./images/holidays/hot-air-balloon.webp" alt="" />
+            <img fetchpriority="low" class="ha-suitcase" src="./images/holidays/suitcase.webp" alt="" />
+            <img fetchpriority="low" class="ha-sunglasses" src="./images/holidays/sunglasses.webp" alt="" />
+            <img fetchpriority="low" class="ha-camera" src="./images/holidays/camera.webp" alt="" />
           </div>
 
           </div>
 
-          <div class="ha-group ha-immigration" data-art-scene="immigration">
+          <div class="ha-group ha-immigration is-active" data-art-scene="immigration">
             <picture>
-              <source media="(min-width: 768px)" srcset="./assets/assets/shared/earth-horizon.webp" />
-              <img class="ha-globe" src="./assets/assets/shared/earth-sphere.webp" alt="" fetchpriority="high" />
+              <source media="(min-width: 768px)" srcset="./images/shared/earth-horizon.webp" />
+              <img class="ha-globe" src="./images/shared/earth-sphere.webp" alt="" fetchpriority="high" />
             </picture>
-            <img class="ha-clouds" src="./assets/assets/shared/clouds.webp" alt="" />
-            <img class="ha-airplane" src="./assets/assets/shared/airplane.webp" alt="" />
-            <img fetchpriority="low" class="ha-skyline" src="./assets/assets/immigration/corporate-skyline.webp" alt="" />
-            <img fetchpriority="low" class="ha-hand" src="./figma/hero-hand.webp" alt="" width="1090" height="1443" />
-            <img fetchpriority="low" class="ha-work-visa" src="./assets/assets/immigration/work-visa-sample.webp" alt="" />
-            <img fetchpriority="low" class="ha-boarding-sample" src="./assets/assets/immigration/boarding-pass-sample.webp" alt="" />
+            <img class="ha-clouds" src="./images/shared/clouds.webp" alt="" />
+            <img class="ha-airplane" src="./images/shared/airplane.webp" alt="" />
+            <img class="ha-skyline" src="./images/immigration/corporate-skyline.webp" alt="" />
+            <img class="ha-hand" src="./images/sections/hero-hand.webp" alt="" width="1090" height="1443" />
+            <img class="ha-work-visa" src="./images/immigration/work-visa-sample.webp" alt="" />
+            <img class="ha-boarding-sample" src="./images/immigration/boarding-pass-sample.webp" alt="" />
           </div>
           </div>
         </div>
@@ -164,21 +158,21 @@
         <!-- Foreground Hero Copy (outside clipped art layer) -->
         <div class="hero-copy">
           <h1 id="hero-title">
-            <span id="hero-h1-line1">Holidays for</span>
-            <span id="hero-h1-line2">every season.</span>
+            <span id="hero-h1-line1">Work visas &amp;</span>
+            <span id="hero-h1-line2">passports.</span>
           </h1>
           <p class="hero-lead" id="hero-lead">
-            Canton Fair 2027, Ayodhya, Vietnam, Dubai, and Bali tours.
+            Get help with your work visa application or passport renewal in Vadodara.
           </p>
           <div class="hero-cta-row">
             <a
               class="pill-cta"
               id="hero-primary-cta"
-              href="https://wa.me/918980177877?text=Hello%20The%20Holiday%20Season%20Vadodara%2C%20I%20would%20like%20holiday%20package%20details."
+              href="https://wa.me/918980177877?text=Hello%20Kantawala%20Immigration%20Vadodara%2C%20I%20would%20like%20help%20with%20my%20work%20visa%20application%20or%20passport%20renewal."
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span id="hero-cta-label">Plan my holiday</span>
+              <span id="hero-cta-label">Start an enquiry</span>
               <span class="pill-cta-circle" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -190,8 +184,8 @@
 
         <!-- Bottom Segmented Selector (outside clipped art layer) -->
         <div class="hero-switcher" role="tablist" aria-label="Switch hero slide">
-          <button type="button" class="hs-tab" role="tab" aria-selected="false" data-scene-btn="immigration">Immigration</button>
-          <button type="button" class="hs-tab is-active" role="tab" aria-selected="true" data-scene-btn="holidays">Holidays</button>
+          <button type="button" class="hs-tab is-active" role="tab" aria-selected="true" data-scene-btn="immigration">Immigration</button>
+          <button type="button" class="hs-tab" role="tab" aria-selected="false" data-scene-btn="holidays">Holidays</button>
         </div>
       </section>
 
@@ -199,7 +193,7 @@
       <!-- 2. DUAL BRAND PORTAL: Separate visual identities using official independent logos & palettes -->
       <section class="brands-portal" id="brands" aria-labelledby="brands-title">
         <div class="section-container">
-          <section class="about-intro reveal" id="about" aria-labelledby="brands-title">
+          <section class="about-intro" id="about" aria-labelledby="brands-title">
             <div>
               <p class="about-label">About us</p>
               <h2 id="brands-title" class="display-h2">Two travel teams in the heart of Vasna</h2>
@@ -210,20 +204,20 @@
             </div>
             </div>
             <div class="about-bouquet" aria-hidden="true">
-              <img class="bouquet-earth" src="./assets/assets/shared/earth-sphere.webp" alt="" loading="lazy" />
-              <img class="bouquet-passport" src="./passport-cover.webp" alt="" loading="lazy" />
-              <img class="bouquet-visa" src="./assets/assets/immigration/work-visa-sample.webp" alt="" loading="lazy" />
-              <img class="bouquet-ticket" src="./assets/assets/immigration/boarding-pass-sample.webp" alt="" loading="lazy" />
-              <img class="bouquet-plane" src="./assets/assets/shared/airplane.webp" alt="" loading="lazy" />
+              <img class="bouquet-earth" src="./images/shared/earth-sphere.webp" alt="" loading="lazy" />
+              <img class="bouquet-passport" src="./images/immigration/passport-cover.webp" alt="" loading="lazy" />
+              <img class="bouquet-visa" src="./images/immigration/work-visa-sample.webp" alt="" loading="lazy" />
+              <img class="bouquet-ticket" src="./images/immigration/boarding-pass-sample.webp" alt="" loading="lazy" />
+              <img class="bouquet-plane" src="./images/shared/airplane.webp" alt="" loading="lazy" />
             </div>
           </section>
 
           <div class="portal-grid">
             <!-- Brand 1: Kantawala Immigration -->
-            <article class="portal-panel portal-ki reveal reveal-d1">
+            <article class="portal-panel portal-ki">
               <div class="portal-logo-wrap">
                 <img
-                  src="./Complete_Merger_Logo_Kit/Kantawala-Immigration/02-Horizontal-Logo.webp"
+                  src="./images/brands/Kantawala-Immigration/02-Horizontal-Logo.webp"
                   alt="Kantawala Immigration official logo"
                   height="64"
                 />
@@ -231,7 +225,7 @@
               <p class="portal-desc">
                 Visas, study abroad, work permits, PR, fresh and renewal passports, Tatkaal guidance, and travel insurance.
               </p>
-              <img class="portal-scene" src="./assets/assets/immigration/corporate-skyline.webp" alt="" loading="lazy" />
+              <img class="portal-scene" src="./images/immigration/corporate-skyline.webp" alt="" loading="lazy" />
               <div class="portal-actions">
                 <a class="portal-btn-ki" href="#kantawala">Explore visa services</a>
                 <a class="portal-link" href="#inquiry" data-prefill="Tourist or visitor visa">Visa checklist</a>
@@ -239,10 +233,10 @@
             </article>
 
             <!-- Brand 2: The Holiday Season -->
-            <article class="portal-panel portal-ths reveal reveal-d2">
+            <article class="portal-panel portal-ths">
               <div class="portal-logo-wrap">
                 <img
-                  src="./Complete_Merger_Logo_Kit/The-Holiday-Season/01-Primary-Logo.webp"
+                  src="./images/brands/The-Holiday-Season/01-Primary-Logo.webp"
                   alt="The Holiday Season official logo"
                   height="72"
                 />
@@ -250,7 +244,7 @@
               <p class="portal-desc">
                 Canton Fair 2027 group departures, Ayodhya 5N/6D, Vietnam 10-day, Kashmir Tulip Festival, Dubai, Bali, and flights.
               </p>
-              <img class="portal-scene" src="./assets/assets/holidays/hawa-mahal.webp" alt="" loading="lazy" />
+              <img class="portal-scene" src="./images/holidays/hawa-mahal.webp" alt="" loading="lazy" />
               <div class="portal-actions">
                 <a class="portal-btn-ths" href="#holidays">Explore holidays</a>
                 <a class="portal-link" href="#reels">View reels</a>
@@ -266,49 +260,49 @@
       <div class="brand-world world-kantawala" id="kantawala" data-zone="kantawala">
         <section class="services-section" aria-labelledby="ki-title">
           <div class="section-container">
-            <div class="zone-header reveal">
+            <div class="zone-header">
               <img
                 class="zone-logo"
-                src="./Complete_Merger_Logo_Kit/Kantawala-Immigration/02-Horizontal-Logo.webp"
+                src="./images/brands/Kantawala-Immigration/02-Horizontal-Logo.webp"
                 alt="Kantawala Immigration"
                 height="48"
               />
               <a class="underline-link" href="#inquiry" data-prefill="Tourist or visitor visa">Start visa file</a>
             </div>
 
-            <div class="services-head reveal">
+            <div class="services-head">
               <h2 id="ki-title" class="display-h2">Visa and passport services</h2>
               <p class="zone-sub">Dedicated documentation support backed by our Vadodara desk and Ahmedabad SG Highway hub.</p>
             </div>
 
             <div class="service-grid">
-              <a class="service-card reveal reveal-d1" href="#inquiry" data-prefill="Tourist or visitor visa">
+              <a class="service-card" href="#inquiry" data-prefill="Tourist or visitor visa">
                 <div class="service-art">
-                  <img src="./figma/card-apply.webp" alt="Indian passport with visa documentation cards" loading="lazy" />
+                  <img src="./images/sections/card-apply.webp" alt="Indian passport with visa documentation cards" loading="lazy" />
                 </div>
                 <h3>Tourist and E-Visas</h3>
                 <p>Dubai, Vietnam, Bali with Arrival Card, Turkey, Egypt, China, and Sri Lanka.</p>
               </a>
 
-              <a class="service-card reveal reveal-d2" href="#inquiry" data-prefill="Passport assistance or Tatkaal">
+              <a class="service-card" href="#inquiry" data-prefill="Passport assistance or Tatkaal">
                 <div class="service-art">
-                  <img src="./figma/card-tatkaal.webp" alt="Indian passport beside an urgent calendar and stopwatch" loading="lazy" />
+                  <img src="./images/sections/card-tatkaal.webp" alt="Indian passport beside an urgent calendar and stopwatch" loading="lazy" />
                 </div>
                 <h3>Urgent and Tatkaal</h3>
                 <p>Travelling soon? Fast-track passport guidance and priority filing.</p>
               </a>
 
-              <a class="service-card reveal reveal-d3" href="#inquiry" data-prefill="Study visa, work permit, or PR">
+              <a class="service-card" href="#inquiry" data-prefill="Study visa, work permit, or PR">
                 <div class="service-art">
-                  <img src="./figma/card-renew.webp" alt="Passport renewal arrow showing new booklet" loading="lazy" />
+                  <img src="./images/sections/card-renew.webp" alt="Passport renewal arrow showing new booklet" loading="lazy" />
                 </div>
                 <h3>Study, Work and PR</h3>
                 <p>USA, Canada, UK, Australia, Schengen, Japan, and passport reissue.</p>
               </a>
 
-              <a class="service-card reveal reveal-d4" href="#inquiry" data-prefill="Passport assistance or travel insurance">
+              <a class="service-card" href="#inquiry" data-prefill="Passport assistance or travel insurance">
                 <div class="service-art">
-                  <img src="./figma/card-lost.webp" alt="Damaged passport with location pin magnifying glass" loading="lazy" />
+                  <img src="./images/sections/card-lost.webp" alt="Damaged passport with location pin magnifying glass" loading="lazy" />
                 </div>
                 <h3>Passports and Insurance</h3>
                 <p>Lost or damaged replacement, fresh booklets, and travel insurance.</p>
@@ -319,7 +313,7 @@
 
         <!-- Deep Indigo Feature Band (Kantawala #2D2E8F) -->
         <section class="application-section" aria-labelledby="features-title">
-          <div class="obsidian-card reveal">
+          <div class="obsidian-card">
             <div class="obsidian-top">
               <h2 id="features-title" class="display-h2 display-light">
                 How we help with your application
@@ -356,7 +350,7 @@
             </div>
 
             <div class="obsidian-arch" aria-hidden="true">
-              <img src="./figma/taj-arch.webp" alt="" loading="lazy" />
+              <img src="./images/sections/taj-arch.webp" alt="" loading="lazy" />
             </div>
           </div>
         </section>
@@ -368,17 +362,17 @@
       <div class="brand-world world-holiday" id="holidays" data-zone="holiday">
         <section class="fees-section" id="fees" aria-labelledby="ths-title">
           <div class="section-container">
-            <div class="zone-header reveal">
+            <div class="zone-header">
               <img
                 class="zone-logo zone-logo-ths"
-                src="./Complete_Merger_Logo_Kit/The-Holiday-Season/01-Primary-Logo.webp"
+                src="./images/brands/The-Holiday-Season/01-Primary-Logo.webp"
                 alt="The Holiday Season"
                 height="58"
               />
               <a class="underline-link ths-link" href="#inquiry" data-prefill="Domestic or international holiday package">Request itinerary</a>
             </div>
 
-            <div class="fees-head reveal">
+            <div class="fees-head">
               <h2 id="ths-title" class="display-h2">
                 Holiday packages
               </h2>
@@ -502,42 +496,42 @@
             </div>
             <div class="journal-grid" id="travel-gallery">
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/p/DhCnrVhk7KN/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/p/DhCnrVhk7KN/" data-title="Vietnam 10-Day Itinerary">
-                <img src="./social/vietnam.webp" alt="" loading="lazy" />
+                <img src="./images/social/vietnam.webp" alt="" loading="lazy" />
                 <span><small>View post</small>Ten days in Vietnam</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/reel/DhVcXdETjn6/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/reel/DhVcXdETjn6/" data-title="Canton Fair 2027, All 3 Phases">
-                <img src="./social/canton-reel.webp" alt="" loading="lazy" />
+                <img src="./images/social/canton-reel.webp" alt="" loading="lazy" />
                 <span><small>Watch reel</small>Canton Fair 2027 · All three phases</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/p/DhADZhozsNW/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/p/DhADZhozsNW/" data-title="Ayodhya, Prayagraj and Varanasi (5N/6D)">
-                <img src="./social/ayodhya.webp" alt="" loading="lazy" />
+                <img src="./images/social/ayodhya.webp" alt="" loading="lazy" />
                 <span><small>View post</small>Ayodhya, Prayagraj & Varanasi</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/p/DhM4m2vs8uy/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/p/DhM4m2vs8uy/" data-title="Dubai Tourist Visa Assistance">
-                <img src="./social/dubai.webp" alt="" loading="lazy" />
+                <img src="./images/social/dubai.webp" alt="" loading="lazy" />
                 <span><small>View post</small>Dubai tourist visa</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/p/DhFD9egzFgE/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/p/DhFD9egzFgE/" data-title="Bali E-Visa and Arrival Card">
-                <img src="./social/bali.webp" alt="" loading="lazy" />
+                <img src="./images/social/bali.webp" alt="" loading="lazy" />
                 <span><small>View post</small>Bali e-visa & arrival card</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/p/DhPXnMRskMS/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/p/DhPXnMRskMS/" data-title="Turkey Tourist Visa">
-                <img src="./social/turkey.webp" alt="" loading="lazy" />
+                <img src="./images/social/turkey.webp" alt="" loading="lazy" />
                 <span><small>View post</small>Turkey tourist visa</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/reel/DhXD_ueT6Zv/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/reel/DhXD_ueT6Zv/" data-title="Canton Fair Phase 1">
-                <img src="./social/canton-p1.webp" alt="" loading="lazy" />
+                <img src="./images/social/canton-p1.webp" alt="" loading="lazy" />
                 <span><small>Watch reel</small>Canton Fair · Electronics & machinery</span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button type="button" class="journal-item" data-embed="https://www.instagram.com/reel/DhZpJnQzZeH/embed/" data-url="https://www.instagram.com/kantawalaimmigration.vadodara/reel/DhZpJnQzZeH/" data-title="Canton Fair Phase 2">
-                <img src="./social/canton-p2.webp" alt="" loading="lazy" />
+                <img src="./images/social/canton-p2.webp" alt="" loading="lazy" />
                 <span><small>Watch reel</small>Canton Fair · Home décor & furniture</span>
                 <span aria-hidden="true">↗</span>
               </button>
@@ -558,16 +552,13 @@
         <div class="section-container inquiry-card">
           <div class="inquiry-intro">
             <p class="desk-label">Vadodara · Travel desk</p>
-            <h2 id="inquiry-title" class="display-h2">Where are<br /> you <em>headed?</em></h2>
-            <p>Share your destination or ask about the documents you need. Our team can help with both.</p>
-            <div class="inquiry-media" aria-hidden="true">
-              <img src="./assets/assets/shared/airplane.webp" alt="" loading="lazy" />
-            </div>
+            <h2 id="inquiry-title" class="display-h2">Where are you <span>headed?</span></h2>
+            <p>Tell us where you want to go or which documents you need.</p>
           </div>
           <div class="inquiry-form-col">
             <form id="wa-composer" class="wa-form" novalidate>
               <div class="field">
-                <label for="service-select">What do you need help with?</label>
+                <label for="service-select">Service</label>
                 <select id="service-select">
                   <option value="">Choose a service</option>
                   <option value="Tourist or visitor visa">Tourist or visitor visa</option>
@@ -606,7 +597,7 @@
             <div class="footer-brand">
               <img
                 class="merger-badge"
-                src="./Complete_Merger_Logo_Kit/Merger-Logo/01-Combined-Circular-Logo.webp"
+                src="./images/brands/Merger-Logo/01-Combined-Circular-Logo.webp"
                 alt="Kantawala Immigration and The Holiday Season combined circular badge"
                 width="76"
                 height="76"
@@ -671,7 +662,7 @@
         </div>
 
         <div class="footer-skyline" aria-hidden="true">
-          <img src="./figma/footer-skyline-flush.webp" width="2172" height="584" alt="" loading="lazy" />
+          <img src="./images/sections/footer-skyline-flush.webp" width="2172" height="584" alt="" loading="lazy" />
         </div>
       </div>
     </footer>

@@ -1,0 +1,107 @@
+.application-section .obsidian-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  border-radius: 0;
+  background: #102e83;
+  isolation: isolate;
+}
+
+.application-section .obsidian-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(5 17 69 / 96%),
+    rgb(10 39 115 / 81%) 38%,
+    rgb(12 53 132 / 75%) 65%,
+    rgb(105 190 250 / 44%) 100%);
+}
+
+.application-section .obsidian-top {
+  grid-area: 1 / 1;
+  align-self: center;
+  margin-block: 0;
+  padding: clamp(30px, 2.625vw, 54px) 5%;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+  max-width: 1480px;
+}
+
+.application-section .feature-list {
+  margin-top: clamp(24px, calc(8vw - 68px), 96px);
+}
+
+.application-section .obsidian-arch {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin-top: 0;
+  background: transparent;
+}
+
+.application-section .obsidian-arch::before {
+  content: none;
+}
+
+.application-section .obsidian-arch img {
+  height: auto;
+  max-height: none;
+  filter: grayscale(1);
+}
+
+.application-section .feature-list p { color: #f0f6ff; }
+
+.application-section h2::after {
+  content: "";
+  display: block;
+  margin: 22px auto 0;
+  width: 86px;
+  height: 2px;
+  background: var(--ths-gold);
+}
+
+.application-section .feature-list svg {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 6px;
+  fill: none;
+  stroke: #98efff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.application-section .feature-list { gap: 0; }
+
+.application-section .feature-list li { padding: 6px 14px; }
+
+.application-section .feature-list li + li { border-left: 1px solid #ffffff40; }
+
+.application-section .feature-list p { text-wrap: balance; }
+
+.application-section .pill-cta { margin-top: clamp(36px, calc(8vw - 68px), 96px); text-shadow: none; }
+
+.application-section .pill-cta-circle { font-size: 22px; }
+
+@media (min-width: 768px) {
+  .application-section .feature-list { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .application-section .feature-list h3 { font-size: clamp(18px, 1.65vw, 25px); }
+}
+
+@media (max-width: 1199px) {
+  .application-section .obsidian-arch {
+    mask-image: linear-gradient(transparent, black 32%);
+  }
+}
+
+@media (max-width: 767px) {
+  .application-section .obsidian-top { padding: 36px 6%; }
+  .application-section .feature-list { grid-template-columns: 1fr; }
+  .application-section .feature-list li { display: flex; align-items: center; text-align: center; padding: 18px 0; }
+  .application-section .feature-list li + li { border-left: 0; border-top: 1px solid #ffffff40; }
+  .application-section .pill-cta { margin-top: 16px; font-size: 15px; }
+  .application-section .obsidian-card::before {
+    background: linear-gradient(#051145, #103e91ed 72%, #2462aecf 94%, #69befa99);
+  }
+}

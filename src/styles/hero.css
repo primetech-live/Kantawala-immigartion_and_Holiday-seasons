@@ -1,0 +1,508 @@
+/* 1. ISOLATED TWO-SLIDE HERO */
+
+.hero-section {
+  /* Mobile-first CSS custom properties for asset placement (crest ~70% of hero height) */
+  --hero-h: clamp(640px, 100svh, 960px);
+  --airport-w: 220%;
+  --plane-right: 4%;
+  --plane-top: 56%;
+  --plane-w: 44%;
+  --clouds-w: 78%;
+  --clouds-bottom: 16%;
+
+  /* Holidays mobile props */
+  --eiffel-left: 16%;
+  --eiffel-bottom: 23%;
+  --eiffel-w: 18%;
+  --hawa-left: 33%;
+  --hawa-bottom: 25%;
+  --hawa-w: 22%;
+  --unity-left: 47%;
+  --unity-bottom: 25%;
+  --unity-w: 15%;
+  --taj-left: 56%;
+  --taj-bottom: 25%;
+  --taj-w: 26%;
+  --mandir-left: 72%;
+  --mandir-bottom: 24%;
+  --mandir-w: 24%;
+  --burj-left: 74%;
+  --burj-bottom: 22%;
+  --burj-w: 16%;
+  --balloon-left: 15%;
+  --balloon-bottom: 39%;
+  --balloon-w: 14%;
+  --suitcase-left: 5%;
+  --suitcase-bottom: 14%;
+  --suitcase-w: 27%;
+  --sunglasses-left: 17%;
+  --sunglasses-bottom: 13%;
+  --sunglasses-w: 30%;
+  --camera-right: 4%;
+  --camera-bottom: 16%;
+  --camera-w: 31%;
+
+  /* Immigration mobile props */
+  --skyline-bottom: 27.5%;
+  --skyline-w: 118%;
+  --hand-left: -4%;
+  --hand-bottom: -2%;
+  --hand-w: 50%;
+  --visa-right: 7%;
+  --visa-w: min(41vw, 25svh);
+  --boarding-right: 4%;
+  --boarding-bottom: max(84px, 12%);
+  --boarding-w: calc(var(--visa-w) * 0.94);
+  --visa-bottom: calc(var(--boarding-bottom) + var(--boarding-w) * 0.27);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: var(--hero-h);
+  height: var(--hero-h);
+  background: #edf4fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(104px, 16svh, 136px) 16px max(78px, 10svh);
+}
+
+/* Clipped decorative art layer — strictly non-interactive */
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-art img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  user-select: none;
+}
+
+/* Background airport — sized independently on mobile so side window edges stay visible */
+
+.ha-airport {
+  left: 50%;
+  bottom: 0;
+  width: var(--airport-w);
+  min-height: 100%;
+  object-fit: cover;
+  transform: translateX(-50%);
+  opacity: 0.92;
+  z-index: 0;
+}
+
+/* Bright clear white-blue sky wash for effortless headline readability */
+
+.ha-sky-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 74% 58% at 50% 24%,
+    rgba(248, 251, 255, 0.94) 0%,
+    rgba(237, 245, 253, 0.72) 56%,
+    rgba(237, 245, 253, 0.08) 100%
+  );
+  z-index: 1;
+}
+
+/* Single visible Earth Globe (mobile: sphere cropped at bottom; desktop: horizon) */
+
+.ha-globe {
+  display: block;
+  left: 50%;
+  bottom: -44%;
+  width: clamp(560px, 168vw, 900px);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.ha-clouds {
+  left: 50%;
+  bottom: var(--clouds-bottom);
+  width: var(--clouds-w);
+  transform: translateX(-50%);
+  opacity: 0.42;
+  z-index: 3;
+}
+
+.ha-airplane {
+  right: var(--plane-right);
+  top: var(--plane-top);
+  width: var(--plane-w);
+  z-index: 6;
+  filter: drop-shadow(0 10px 18px rgba(10, 26, 70, 0.14));
+}
+
+/* Opposite resting angles let the same transition run in either direction. */
+
+.ha-group {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform-origin: 50% calc(100% + 80vw);
+  transform: rotate(36deg);
+  transition: transform 900ms cubic-bezier(.65, 0, .25, 1),
+              opacity 600ms ease-in-out 100ms;
+  z-index: 5;
+}
+
+.ha-group.ha-immigration {
+  transform: rotate(-36deg);
+}
+
+.ha-group.is-active {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+/* Holidays items */
+
+.ha-eiffel { left: var(--eiffel-left); bottom: var(--eiffel-bottom); width: var(--eiffel-w); z-index: 2; }
+
+.ha-mandir { left: var(--mandir-left); bottom: var(--mandir-bottom); width: var(--mandir-w); transform: translateX(-50%) rotate(4deg); transform-origin: center bottom; z-index: 3; }
+
+.ha-burj { left: var(--burj-left); bottom: var(--burj-bottom); width: var(--burj-w); z-index: 2; }
+
+.ha-balloon { left: var(--balloon-left); bottom: var(--balloon-bottom); width: var(--balloon-w); z-index: 3; }
+
+.ha-suitcase { left: var(--suitcase-left); bottom: var(--suitcase-bottom); width: var(--suitcase-w); z-index: 4; filter: drop-shadow(0 14px 20px rgba(10, 26, 70, 0.2)); }
+
+.ha-sunglasses { left: var(--sunglasses-left); bottom: var(--sunglasses-bottom); width: var(--sunglasses-w); z-index: 5; filter: drop-shadow(0 10px 16px rgba(10, 26, 70, 0.22)); }
+
+.ha-camera { right: var(--camera-right); bottom: var(--camera-bottom); width: var(--camera-w); z-index: 4; filter: drop-shadow(0 14px 20px rgba(10, 26, 70, 0.22)); }
+
+/* Immigration items */
+
+.ha-skyline {
+  left: 50%;
+  bottom: var(--skyline-bottom);
+  width: var(--skyline-w);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.ha-hand {
+  left: var(--hand-left);
+  bottom: var(--hand-bottom);
+  width: var(--hand-w);
+  z-index: 5;
+  filter: drop-shadow(0 16px 26px rgba(10, 26, 70, 0.24));
+}
+
+.ha-immigration .ha-airplane {
+  top: auto;
+  bottom: calc(var(--visa-bottom) + var(--visa-w) * 0.61 + 20px);
+  width: min(var(--plane-w), var(--visa-w));
+}
+
+.ha-work-visa {
+  right: var(--visa-right);
+  bottom: var(--visa-bottom);
+  width: var(--visa-w);
+  z-index: 3;
+  transform: perspective(900px) rotateY(-9deg) rotate(7deg);
+  filter: drop-shadow(0 10px 12px rgba(10, 26, 70, 0.22));
+}
+
+.ha-boarding-sample {
+  right: var(--boarding-right);
+  bottom: var(--boarding-bottom);
+  width: var(--boarding-w);
+  z-index: 4;
+  transform: perspective(900px) rotateY(-6deg);
+  filter: drop-shadow(0 3px 3px rgba(10, 26, 70, 0.24))
+          drop-shadow(0 10px 12px rgba(10, 26, 70, 0.18));
+}
+
+/* Holiday scenery shares the globe's coordinate system. On phones the
+   sphere's opaque crest starts 4.3% below the top of its square image. */
+
+@media (max-width: 767px) {
+[data-art-scene="holidays"] .ha-globe {
+  top: 69%;
+  bottom: auto;
+  width: 168%;
+  transform: translate(-50%, -4.3%);
+}
+}
+
+[data-art-scene="holidays"] .ha-airplane {
+  top: calc(67% - 32vw);
+  width: 32%;
+}
+
+.ha-holidays {
+  position: absolute;
+  z-index: 5;
+  inset: 69% 0 auto;
+  aspect-ratio: 1 / 1.68;
+  margin-top: -7.224%;
+  --eiffel-left: 15%;
+  --eiffel-w: 16%;
+  --eiffel-bottom: 91%;
+  --hawa-left: 28%;
+  --hawa-w: 18%;
+  --hawa-bottom: 93.4%;
+  --unity-left: 42%;
+  --unity-w: 11%;
+  --unity-bottom: 94.5%;
+  --taj-left: 55%;
+  --taj-w: 21%;
+  --taj-bottom: 94.5%;
+  --mandir-left: 50%;
+  --mandir-w: 36%;
+  --mandir-bottom: 94%;
+  --burj-left: 70%;
+  --burj-w: 15%;
+  --burj-bottom: 90.8%;
+  --balloon-left: 7%;
+  --balloon-bottom: 106%;
+  --suitcase-left: 1%;
+  --suitcase-w: 19%;
+  --suitcase-bottom: max(78%, calc(95.7% - var(--hero-h) * 0.18));
+  --sunglasses-left: 12%;
+  --sunglasses-w: 22%;
+  --sunglasses-bottom: max(77%, calc(95.7% - var(--hero-h) * 0.19));
+  --camera-right: 2%;
+  --camera-w: 24%;
+  --camera-bottom: max(79%, calc(95.7% - var(--hero-h) * 0.17));
+}
+
+.ha-holidays .ha-mandir {
+  transform: translateX(-50%);
+}
+
+.ha-holidays :is(.ha-eiffel, .ha-burj) {
+  transform-origin: center bottom;
+  transform: rotate(var(--lean, -10deg));
+}
+
+.ha-holidays .ha-burj { --lean: 10deg; }
+
+.ha-holidays :is(.ha-eiffel, .ha-mandir, .ha-burj) {
+  filter: drop-shadow(0 2px 1px rgb(5 30 35 / 32%));
+}
+
+.ha-holidays::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 12% 1.6% at 12% calc(100% - var(--suitcase-bottom)), #07193299, transparent),
+    radial-gradient(ellipse 11% 1% at 23% calc(100% - var(--sunglasses-bottom)), #07193288, transparent),
+    radial-gradient(ellipse 13% 1.6% at 86% calc(100% - var(--camera-bottom)), #07193299, transparent);
+}
+
+@media (min-width: 768px) {
+  [data-art-scene="holidays"] .ha-airplane {
+    top: min(46%, calc(79% - 20vw));
+    width: 18%;
+  }
+  /* The desktop horizon has 59px of sky above the crest in a 444px image.
+     Keep the arc and the contact points proportional at every height. */
+  [data-art-scene="holidays"] .ha-globe,
+  .ha-holidays {
+    top: auto;
+    bottom: -8%;
+    height: 38%;
+    margin-top: 0;
+    aspect-ratio: auto;
+    object-fit: fill;
+  }
+  .ha-holidays {
+    --eiffel-left: 22%;
+    --eiffel-w: 12%;
+    --eiffel-bottom: 70%;
+    --hawa-left: 31%;
+    --hawa-w: 11%;
+    --hawa-bottom: 79%;
+    --unity-left: 40.8%;
+    --unity-w: 7.4%;
+    --unity-bottom: 82%;
+    --taj-left: 51.5%;
+    --taj-w: 14%;
+    --taj-bottom: 83%;
+    --mandir-left: 50%;
+    --mandir-w: min(20%, calc(var(--hero-h) * 0.41));
+    --mandir-bottom: 81%;
+    --burj-left: 65.5%;
+    --burj-w: 12.5%;
+    --burj-bottom: 69%;
+    --balloon-left: 14%;
+    --balloon-bottom: 135%;
+    --balloon-w: 6.5%;
+    --suitcase-left: 6%;
+    --suitcase-w: 11%;
+    --suitcase-bottom: 34%;
+    --sunglasses-left: 13%;
+    --sunglasses-w: 13%;
+    --sunglasses-bottom: 31%;
+    --camera-right: 6%;
+    --camera-w: 14.5%;
+    --camera-bottom: 35%;
+  }
+  .ha-holidays::before {
+    background:
+      radial-gradient(ellipse 7% 5% at 11.5% 64%, #071932aa, transparent),
+      radial-gradient(ellipse 7% 3% at 19.5% 67%, #07193288, transparent),
+      radial-gradient(ellipse 8% 5% at 87% 63%, #071932aa, transparent);
+  }
+}
+
+/* Foreground Hero Copy (outside clipped art layer) */
+
+.hero-copy {
+  position: relative;
+  z-index: 10;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-style: normal;
+  font-size: clamp(2.15rem, 6.8vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #0b1644;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.hero-lead {
+  margin: 12px 0 0;
+  max-width: 560px;
+  font-size: clamp(0.88rem, 3.2vw, 1rem);
+  line-height: 1.48;
+  font-weight: 400;
+  color: #3a4966;
+}
+
+.hero-cta-row {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  background: var(--ths-gold);
+  color: #0d1a3d;
+  border-radius: var(--radius-pill);
+  padding: 6px 6px 6px 26px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(10, 26, 70, 0.14);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.pill-cta:hover {
+  background: var(--ths-gold-hover);
+  transform: translateY(-2px);
+}
+
+.pill-cta:active,
+.gold-rect-btn:active,
+.seg-btn:active,
+.hs-tab:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pill-cta-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ths-royal);
+  color: #ffffff;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-figma), background-color 180ms ease;
+}
+
+.pill-cta:hover .pill-cta-circle {
+  transform: translateX(2px);
+  background: var(--ki-indigo);
+}
+
+/* Segmented Selector anchored near bottom center above safe area */
+
+.hero-switcher {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 26px rgba(10, 26, 70, 0.18);
+}
+
+.hs-tab {
+  border: 0;
+  background: transparent;
+  color: #0b1644;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hs-tab.is-active {
+  background: var(--ths-royal);
+  color: #ffffff;
+}
+
+.hs-tab[data-scene-btn="immigration"].is-active {
+  background: var(--ki-indigo);
+}
+
+.hero-earth {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-art > :is(.ha-airport, .ha-sky-wash),
+  .js .ha-group > :not(picture),
+  .js .hero-copy,
+  .js .hero-switcher {
+    opacity: var(--hero-opacity, 1);
+  }
+  .js .hero-art > .ha-airport {
+    opacity: calc(.92 * var(--hero-opacity, 1));
+  }
+  .js .ha-group > .ha-clouds {
+    opacity: calc(.42 * var(--hero-opacity, 1));
+  }
+  .js .hero-section.is-leaving :is(.hero-copy, .hero-switcher) {
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,129 @@
+/* BRAND 2: THE HOLIDAY SEASON */
+
+.fees-section {
+  padding: 88px 0 40px;
+}
+
+.fees-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.fees-sub {
+  margin: 0;
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.seg-toggle {
+  display: inline-flex;
+  background: var(--ths-tint);
+  border: 1px solid var(--rule-mist);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  gap: 4px;
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-dark);
+  padding: 8px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.seg-btn.is-active {
+  background: var(--ths-royal);
+  color: var(--ink-on-dark);
+}
+
+.fee-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.fee-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-mist);
+  border-radius: var(--radius-fee);
+  color: var(--ink-dark);
+  transition: transform 200ms var(--ease-figma), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.fee-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ths-sky);
+  box-shadow: 0 16px 32px var(--shadow-soft);
+}
+
+.fee-card-ki {
+  background: var(--ki-indigo);
+  border-color: transparent;
+  color: var(--ink-on-dark);
+}
+
+.fee-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.fee-card-ki .fee-label {
+  color: var(--ink-on-dark-muted);
+}
+
+.fee-value {
+  font-family: var(--font-sans);
+  font-size: clamp(3.2rem, 5vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fee-card-ki .fee-value {
+  color: var(--ki-turquoise);
+}
+
+.fee-rule {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--rule-mist);
+  color: var(--ink-dark);
+  margin: 4px 0;
+}
+
+.fee-card-ki .fee-rule {
+  background: var(--rule-dark);
+  color: var(--ink-on-dark);
+}
+
+.fee-foot {
+  font-size: 16px;
+  line-height: 1.44;
+}
+
+.fees-note {
+  margin: 20px auto 0;
+  max-width: 720px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}

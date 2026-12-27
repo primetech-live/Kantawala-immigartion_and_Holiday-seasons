@@ -1,0 +1,174 @@
+/* BRAND 1: KANTAWALA IMMIGRATION */
+
+.services-section {
+  padding: 80px 0 72px;
+}
+
+.services-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 44px;
+}
+
+.underline-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--ki-indigo);
+  white-space: nowrap;
+}
+
+.underline-link.ths-link {
+  color: var(--ths-royal);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 20px 28px;
+  border-radius: var(--radius-fee);
+  background: var(--bg-card);
+  border: 1px solid var(--rule-mist);
+  transition: transform 220ms var(--ease-figma), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ki-turquoise);
+  box-shadow: 0 16px 32px var(--shadow-soft);
+}
+
+.service-art {
+  width: 100%;
+  max-width: 296px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.service-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.service-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.12;
+  color: var(--ki-indigo);
+}
+
+.service-card p {
+  margin: 0;
+  max-width: 260px;
+  font-size: 16px;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+/* Deep Indigo Feature Band */
+
+.obsidian-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--obsidian-top) 0%, var(--obsidian-bot) 100%);
+  border-radius: var(--radius-section);
+  color: var(--ink-on-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 620px;
+}
+
+.obsidian-top {
+  position: relative;
+  z-index: 2;
+  padding: 64px 24px 24px;
+  text-align: center;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+  gap: 32px 24px;
+}
+
+.feature-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature-num {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ki-turquoise);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.feature-list h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--ink-on-dark);
+}
+
+.feature-list p {
+  margin: 0;
+  max-width: 212px;
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--ink-on-dark-muted);
+}
+
+.obsidian-arch {
+  position: relative;
+  width: 100%;
+  margin-top: -12px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.obsidian-arch::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 46%;
+  background: linear-gradient(to bottom, var(--obsidian-fade) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.obsidian-arch img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center bottom;
+}

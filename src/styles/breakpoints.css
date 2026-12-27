@@ -1,0 +1,172 @@
+/* Responsive Breakpoints */
+
+@media (min-width: 768px) {
+  .page-frame,
+  .section-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .site-header {
+    left: 5%;
+    right: 5%;
+  }
+  .nav-shell {
+    padding: 10px 14px 10px 26px;
+  }
+  .nav-logo-ki {
+    height: 30px;
+  }
+  .nav-logo-ths {
+    height: 34px;
+  }
+  .hero-section {
+    --hero-h: clamp(680px, 100svh, 980px);
+    --airport-w: 112%;
+    --plane-right: 11%;
+    --plane-top: 46%;
+    --plane-w: 18%;
+    --clouds-w: 56%;
+    --clouds-bottom: 5%;
+    --eiffel-left: 17.5%;
+    --eiffel-bottom: 13.5%;
+    --eiffel-w: 10.5%;
+    --hawa-left: 29%;
+    --hawa-bottom: 19.5%;
+    --hawa-w: 11.5%;
+    --unity-left: 40.5%;
+    --unity-bottom: 22.2%;
+    --unity-w: 8.6%;
+    --taj-left: 51.5%;
+    --taj-bottom: 23%;
+    --taj-w: 16%;
+    --mandir-left: 63%;
+    --mandir-bottom: 20.6%;
+    --mandir-w: 14%;
+    --burj-left: 70%;
+    --burj-bottom: 14%;
+    --burj-w: 10.5%;
+    --balloon-left: 14%;
+    --balloon-bottom: 42%;
+    --balloon-w: 6.5%;
+    --suitcase-left: 7%;
+    --suitcase-bottom: 2%;
+    --suitcase-w: 12%;
+    --sunglasses-left: 14.5%;
+    --sunglasses-bottom: 1.5%;
+    --sunglasses-w: 13%;
+    --camera-right: 5.5%;
+    --camera-bottom: 3%;
+    --camera-w: 14.5%;
+
+    /* Immigration desktop placement — stays welded to lowered Earth horizon */
+    --skyline-bottom: calc(19.9vw - 13% - 2.7vw);
+    --skyline-w: 52%;
+    --hand-left: 5%;
+    --hand-bottom: -4%;
+    --hand-w: 27%;
+    --visa-right: 8%;
+    --visa-w: min(23vw, 36svh);
+    --boarding-right: 5%;
+    --boarding-bottom: 7%;
+
+    padding: clamp(200px, 21svh, 232px) 32px max(88px, 10svh);
+  }
+  .ha-globe {
+    display: block;
+    left: 50%;
+    bottom: -10%;
+    width: 112%;
+    min-height: 24%;
+    object-fit: cover;
+    object-position: center top;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.85rem, 4.4vw, 4.4rem);
+  }
+  .hero-lead {
+    max-width: 680px;
+    font-size: clamp(0.92rem, 1.08vw, 1.05rem);
+  }
+  .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .services-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fee-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .footer-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .footer-card {
+    padding: 64px 56px 0;
+  }
+  .footer-skyline {
+    margin: auto -56px 0 -56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-shell {
+    padding: 10px 16px 10px 28px;
+  }
+  .nav-logo-ki {
+    height: 34px;
+  }
+  .nav-logo-ths {
+    height: 38px;
+  }
+  .nav-links {
+    display: flex;
+  }
+  .nav-toggle,
+  .mobile-nav {
+    display: none !important;
+  }
+  .hero-section {
+    --airport-w: 104%;
+    --eiffel-left: 18%;
+    --burj-left: 70.5%;
+    --hand-left: 7%;
+    --hand-w: 25%;
+    --visa-right: 10%;
+    --visa-w: min(18vw, 36svh);
+    --boarding-right: 7%;
+    --plane-right: 13%;
+    --plane-top: 46%;
+    --plane-w: 18%;
+  }
+  .hero-copy h1 {
+    white-space: nowrap;
+  }
+  .service-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .obsidian-top {
+    padding: 80px 64px 24px;
+  }
+  .feature-list {
+    margin-top: 64px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+
+  .footer-top {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 48px;
+  }
+  .footer-pills {
+    align-self: flex-end;
+  }
+}

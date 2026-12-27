@@ -1,0 +1,162 @@
+/* Shared layout below the hero */
+
+.page-frame, .section-container {
+  max-width: 1380px;
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+
+.brands-portal, .services-section, .fees-section {
+  padding-block: clamp(54px, 7vw, 108px);
+}
+
+.brands-portal, .fees-section { padding-bottom: 0; }
+
+.zone-sub, .portal-desc { line-height: 1.6; }
+
+.portal-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 44px);
+  padding-bottom: clamp(146px, 15vw, 220px);
+  border: 1px solid var(--rule-mist);
+  background: linear-gradient(155deg, white 12%, #e1efff 85%);
+}
+
+.portal-ths { background: linear-gradient(155deg, white 12%, #fff0d8 85%); }
+
+.portal-scene {
+  position: absolute;
+  bottom: -2%;
+  right: 0;
+  width: 100%;
+  height: clamp(138px, 14vw, 206px);
+  object-fit: contain;
+  object-position: bottom right;
+  transition: scale .5s var(--ease-figma);
+  transform-origin: bottom right;
+}
+
+.portal-ths .portal-scene { right: 5%; }
+
+.portal-panel:hover .portal-scene { scale: 1.03; }
+
+.portal-logo-wrap, .zone-logo { max-width: 100%; }
+
+.portal-actions { gap: 8px 20px; }
+
+.portal-link, .underline-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+.zone-header { margin-bottom: 26px; padding-bottom: 18px; }
+
+.service-art { aspect-ratio: 3 / 2; }
+
+.service-card, .fee-card { background-color: white; }
+
+.service-card { align-items: flex-start; text-align: left; }
+
+.service-art { align-self: center; }
+
+.service-card h3 { text-wrap: balance; }
+
+.service-art img {
+  transition: transform .4s var(--ease-figma);
+}
+
+.service-card:hover img, .fee-card:hover img {
+  transform: scale(1.03);
+}
+
+.obsidian-top { padding-inline: clamp(20px, 3vw, 48px); }
+
+.obsidian-arch { margin-top: 16px; }
+
+.obsidian-arch img { max-height: none; }
+
+.feature-list { gap: 30px 18px; }
+
+.feature-list p { line-height: 1.55; }
+
+.fee-card { padding: clamp(20px, 2.2vw, 32px); }
+
+.fee-card-ki { background: var(--ki-indigo); }
+
+.fee-label { line-height: 1.45; }
+
+.fee-value { margin-top: auto; font-size: clamp(2.45rem, 4vw, 4rem); }
+
+.fee-foot { min-height: 3em; }
+
+.seg-toggle { max-width: 100%; }
+
+.seg-btn { min-height: 44px; padding-inline: clamp(10px, 2vw, 24px); white-space: normal; }
+
+.footer-card { background: linear-gradient(#fff, #e5effa); }
+
+.footer-top { grid-template-columns: 1fr; }
+
+.footer-cols { gap: 32px; }
+
+.footer-col a { overflow-wrap: anywhere; }
+
+.footer-pill-form:focus-within { outline: 2px solid var(--ki-turquoise); }
+
+.footer-skyline { margin-top: 12px; }
+
+@media (min-width: 1160px) {
+  .footer-top { grid-template-columns: 0.75fr 1.25fr; }
+}
+
+@media (max-width: 767px) {
+  .portal-grid, .service-grid { gap: 16px; }
+  .zone-header { gap: 8px; }
+  .zone-logo { max-width: 58%; }
+  .feature-list { text-align: left; margin-top: 32px; gap: 20px; }
+  .feature-list li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 12px; }
+  .feature-list p { grid-column: 2; max-width: none; }
+
+
+
+
+
+
+
+  .gold-rect-btn { width: 100%; }
+  .footer-brand { gap: 10px; }
+  .footer-cols { gap: 24px; }
+  .footer-skyline img { width: 145%; max-width: none; margin-left: -22.5%; }
+}
+
+#office {
+  max-width: none;
+  padding: 0;
+  scroll-margin-top: 0;
+}
+
+#office .footer-card {
+  min-height: 100svh;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: linear-gradient(#f7fafa 0%, rgb(246 251 255 / 92%) 48%, rgb(218 237 255 / 54%)),
+    url('/images/shared/airport-background.webp') center / cover;
+}
+
+#office .footer-top {
+  width: 100%;
+  max-width: 1480px;
+  margin: auto;
+  padding: max(130px, 15svh) 5% 36px;
+}
+
+#office .footer-heading { font-size: clamp(40px, 4.4vw, 72px); color: #0b1644; }
+
+#office .footer-skyline { margin: 0; }
+
+#office .footer-skyline img { max-height: 36svh; object-fit: cover; object-position: bottom center; }
+
+#office .footer-pill.is-dark { background: var(--ths-gold); color: #0b1644; }
+
+@media (max-width: 700px) {
+  #office .footer-top { padding: 108px 6% 32px; }
+}

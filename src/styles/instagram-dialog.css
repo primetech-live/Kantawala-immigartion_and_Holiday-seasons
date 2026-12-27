@@ -1,0 +1,79 @@
+/* Native Instagram Dialog Modal */
+
+.ig-modal {
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  width: min(92vw, 480px);
+  background: var(--bg-card);
+  color: var(--ink-dark);
+  box-shadow: 0 32px 64px var(--shadow-card);
+}
+
+.ig-modal::backdrop {
+  background: var(--backdrop-modal);
+}
+
+.ig-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule-mist);
+}
+
+.ig-modal-head h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.ig-modal-close {
+  border: 1px solid var(--border-input);
+  background: var(--bg-card);
+  color: var(--ink-dark);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ig-modal-frame-wrap {
+  width: 100%;
+  height: min(62vh, 520px);
+  background: var(--bg-surface);
+}
+
+.ig-modal-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ig-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--rule-mist);
+  font-size: 14px;
+}
+
+.ig-modal-foot a:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pill-cta-sm {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ths-gold);
+  color: var(--ink-dark);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}

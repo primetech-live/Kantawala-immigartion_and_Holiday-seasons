@@ -1,0 +1,78 @@
+.about-intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(30px, 7vw, 110px);
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+
+.about-story { margin-top: 24px; }
+
+.about-bouquet {
+  position: relative;
+  width: min(100%, 610px);
+  justify-self: center;
+  aspect-ratio: 1.16;
+  background: radial-gradient(ellipse, #cde6ff 0%, transparent 70%);
+}
+
+.about-bouquet img {
+  position: absolute;
+  filter: drop-shadow(0 10px 12px rgb(9 32 70 / 20%));
+}
+
+.about-bouquet .bouquet-earth {
+  width: 73%;
+  top: 9%;
+  left: 13%;
+  filter: drop-shadow(0 16px 18px rgb(0 74 173 / 16%));
+}
+
+.bouquet-passport {
+  width: 32%;
+  left: 10%;
+  bottom: 13%;
+  border-radius: 3% 7% 7% 3%;
+  transform: rotate(-16deg);
+}
+
+.bouquet-visa {
+  width: 46%;
+  right: 6%;
+  bottom: 28%;
+  transform: rotate(13deg);
+}
+
+.bouquet-ticket {
+  width: 50%;
+  left: 32%;
+  bottom: 5%;
+  transform: rotate(2deg);
+}
+
+.bouquet-plane {
+  width: 58%;
+  right: 4%;
+  top: 4%;
+  transform: rotate(-9deg);
+}
+
+@media (max-width: 850px) {
+  .about-intro { grid-template-columns: 1fr; gap: 20px; }
+  .about-bouquet { max-width: 460px; }
+}
+
+.about-label {
+  display: block;
+  font: 600 14px/1.5 var(--font-sans);
+  color: var(--ths-royal);
+  margin: 0 0 10px;
+}
+
+.about-intro h2 { color: #0b1644; font-size: clamp(38px, 4.6vw, 68px); }
+
+.about-story p { margin: 0 0 14px; line-height: 1.68; font-size: clamp(16px, 1.2vw, 18px); }
+
+@media (max-width: 700px) {
+  .about-intro { grid-template-columns: 1fr; gap: 20px; }
+}

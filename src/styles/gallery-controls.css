@@ -1,0 +1,86 @@
+.is-guided .journal-grid {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  scrollbar-color: #93acc9 transparent;
+}
+
+.gallery-controls { display: flex; gap: 10px; }
+
+.gallery-controls button {
+  border: 1px solid #afc3db;
+  border-radius: 50%;
+  background: transparent;
+  color: #10265e;
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.gallery-controls button:enabled:hover { background: #10265e; color: white; }
+
+.journal-grid {
+  position: relative;
+  display: flex;
+  gap: clamp(14px, 1.7vw, 26px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #93acc9 transparent;
+  padding-bottom: 20px;
+}
+
+.journal-item {
+  flex: none;
+  width: min(26vw, 320px);
+  scroll-snap-align: start;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: start;
+  gap: 16px 8px;
+  text-align: left;
+  font: 500 clamp(21px, 1.7vw, 27px)/1.12 var(--font-sans);
+}
+
+.journal-item:focus-visible { outline-offset: -3px; }
+
+.journal-item img {
+  width: 100%;
+  height: min(32.5vw, 400px);
+  grid-column: 1 / -1;
+  border-radius: 16px;
+  object-fit: contain;
+  transition: filter .25s;
+}
+
+.journal-item[data-embed*="/reel/"] { width: min(18.28125vw, 225px); }
+
+.journal-item small { display: block; margin-bottom: 6px; color: var(--ths-royal); font: 500 13px/1.5 var(--font-sans); }
+
+.journal-item:hover img { filter: brightness(1.08); }
+
+.journal-item:hover { color: var(--ths-royal); }
+
+.journal-links { margin-top: 16px; justify-content: flex-start; font-size: 14px; }
+
+.journal-links a { padding-block: 14px; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 800px) {
+
+
+  .journal-item { width: min(68vw, 288px); }
+  .journal-item img { height: min(85vw, 360px); }
+  .journal-item[data-embed*="/reel/"] { width: min(47.8125vw, 202.5px); }
+  .journal-links { gap: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journal-grid { scroll-behavior: auto; }
+}
