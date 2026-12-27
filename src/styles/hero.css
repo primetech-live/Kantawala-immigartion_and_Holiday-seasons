@@ -1,6 +1,7 @@
 /* 1. ISOLATED TWO-SLIDE HERO */
 
 .hero-section {
+  overflow: clip;
   /* Mobile-first CSS custom properties for asset placement (crest ~70% of hero height) */
   --hero-h: clamp(640px, 100svh, 960px);
   --airport-w: 220%;

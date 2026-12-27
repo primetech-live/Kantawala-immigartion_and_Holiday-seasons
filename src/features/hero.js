@@ -32,6 +32,55 @@ let timer;
 let ready = false;
 let visible = false;
 let hovering = false;
+const copy = heroSection?.querySelector('.hero-copy');
+let finishTurn;
+
+function rotateScene(key) {
+  finishTurn?.();
+  const previous = copy.cloneNode(true);
+  previous.inert = true;
+  previous.setAttribute('aria-hidden', 'true');
+  previous.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+  Object.assign(previous.style, {
+    position: 'absolute', top: copy.offsetTop + 'px', left: copy.offsetLeft + 'px',
+    width: copy.offsetWidth + 'px', pointerEvents: 'none'
+  });
+  copy.after(previous);
+  updateCopy(scenes[key]);
+
+  // Resolve the artwork pivot into the local coordinates of each text block.
+  const art = artGroups[0];
+  const origin = getComputedStyle(art).transformOrigin.split(' ').map(parseFloat);
+  const start = document.timeline.currentTime;
+  const animations = [...artGroups, previous, copy].map(node => {
+    const entering = node === copy || node.dataset.artScene === key;
+    const isCopy = node === copy || node === previous;
+    const frames = {
+      rotate: entering ? ['36deg', '0deg'] : ['0deg', '-36deg'],
+      opacity: entering ? [0, 1] : [1, 0]
+    };
+    if (isCopy) {
+      const pivot = (origin[0] - node.offsetLeft) + 'px ' + (origin[1] - node.offsetTop) + 'px';
+      frames.transformOrigin = [pivot, pivot];
+      const opacity = 'var(--hero-opacity, 1)';
+      frames.opacity = entering ? ['0', opacity] : [opacity, '0'];
+    }
+    const animation = node.animate(frames, {
+      duration: 1700, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both'
+    });
+    animation.startTime = start;
+    return animation;
+  });
+  const cleanup = () => {
+    if (finishTurn !== cleanup) return;
+    animations.forEach(animation => animation.cancel());
+    previous.remove();
+    finishTurn = null;
+  };
+  finishTurn = cleanup;
+  animations[0].onfinish = cleanup;
+}
+
 function scheduleScene() {
   clearTimeout(timer);
   if (!ready || !visible || hovering || document.hidden || reducedMotion.matches) return;
@@ -45,23 +94,21 @@ function setHeroScene(key) {
   scheduleScene();
   if (heroSection?.dataset.active === key) return;
   if (heroSection) heroSection.dataset.active = key;
-  artGroups.forEach(el => {
-    const entering = el.dataset.artScene === key;
-    el.getAnimations().forEach(animation => animation.cancel());
-    el.classList.toggle('is-active', entering);
-    if (reducedMotion.matches) return;
-    // Always enter from the right, including the wrap back to Immigration.
-    el.animate({
-      transform: entering ? ['rotate(36deg)', 'rotate(0deg)'] : ['rotate(0deg)', 'rotate(-36deg)'],
-      opacity: entering ? [0, 1] : [1, 0]
-    }, {duration: 1400, easing: 'cubic-bezier(.65,0,.35,1)'});
-  });
+  artGroups.forEach(el => el.classList.toggle('is-active', el.dataset.artScene === key));
   sceneBtns.forEach((btn) => {
     const active = btn.dataset.sceneBtn === key;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
   });
-  const s = scenes[key];
+  if (reducedMotion.matches || !copy || !artGroups.length) {
+    finishTurn?.();
+    updateCopy(scenes[key]);
+  } else {
+    rotateScene(key);
+  }
+}
+
+function updateCopy(s) {
   if (heroLine1) heroLine1.textContent = s.line1;
   if (heroLine2) heroLine2.textContent = s.line2;
   if (heroLead) heroLead.textContent = s.lead;
