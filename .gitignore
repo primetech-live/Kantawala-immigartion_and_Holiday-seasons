@@ -26,3 +26,5 @@ desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
+# AutoFlow Secrets
+autoflow.config.json
