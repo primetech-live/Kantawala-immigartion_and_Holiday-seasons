@@ -124,7 +124,6 @@
   .gold-rect-btn { width: 100%; }
   .footer-brand { gap: 10px; }
   .footer-cols { gap: 24px; }
-  .footer-skyline img { width: 145%; max-width: none; margin-left: -22.5%; }
 }
 
 #office {
@@ -151,9 +150,19 @@
 
 #office .footer-heading { font-size: clamp(40px, 4.4vw, 72px); color: #0b1644; }
 
-#office .footer-skyline { margin: 0; }
+#office .footer-skyline {
+  /* Clip the transparent border of the 2172 × 584 artwork, including its empty sky. */
+  margin: 0;
+  overflow: hidden;
+  flex: none;
+}
 
-#office .footer-skyline img { max-height: 36svh; object-fit: cover; object-position: bottom center; }
+#office .footer-skyline img {
+  width: 101%;
+  max-width: none;
+  height: auto;
+  margin: -5.5% -0.5% calc(-0.18% - 1px);
+}
 
 #office .footer-pill.is-dark { background: var(--ths-gold); color: #0b1644; }
 

@@ -140,21 +140,12 @@
   filter: drop-shadow(0 10px 18px rgba(10, 26, 70, 0.14));
 }
 
-/* Opposite resting angles let the same transition run in either direction. */
-
 .ha-group {
   position: absolute;
   inset: 0;
   opacity: 0;
   transform-origin: 50% calc(100% + 80vw);
-  transform: rotate(36deg);
-  transition: transform 900ms cubic-bezier(.65, 0, .25, 1),
-              opacity 600ms ease-in-out 100ms;
   z-index: 5;
-}
-
-.ha-group.ha-immigration {
-  transform: rotate(-36deg);
 }
 
 .ha-group.is-active {

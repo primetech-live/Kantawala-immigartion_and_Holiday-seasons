@@ -1,4 +1,6 @@
 import { WA_NUMBER } from '../config.js';
+import { flightReady } from './intro.js';
+import { reducedMotion } from '../motion.js';
 
 const heroSection = document.getElementById('home');
 const heroLine1 = document.getElementById('hero-h1-line1');
@@ -26,10 +28,34 @@ const scenes = {
   }
 };
 
+let timer;
+let ready = false;
+let visible = false;
+let hovering = false;
+function scheduleScene() {
+  clearTimeout(timer);
+  if (!ready || !visible || hovering || document.hidden || reducedMotion.matches) return;
+  timer = setTimeout(() => {
+    setHeroScene(heroSection.dataset.active === 'immigration' ? 'holidays' : 'immigration');
+  }, 7000);
+}
+
 function setHeroScene(key) {
   if (!scenes[key]) return;
+  scheduleScene();
+  if (heroSection?.dataset.active === key) return;
   if (heroSection) heroSection.dataset.active = key;
-  artGroups.forEach((el) => el.classList.toggle('is-active', el.dataset.artScene === key));
+  artGroups.forEach(el => {
+    const entering = el.dataset.artScene === key;
+    el.getAnimations().forEach(animation => animation.cancel());
+    el.classList.toggle('is-active', entering);
+    if (reducedMotion.matches) return;
+    // Always enter from the right, including the wrap back to Immigration.
+    el.animate({
+      transform: entering ? ['rotate(36deg)', 'rotate(0deg)'] : ['rotate(0deg)', 'rotate(-36deg)'],
+      opacity: entering ? [0, 1] : [1, 0]
+    }, {duration: 1400, easing: 'cubic-bezier(.65,0,.35,1)'});
+  });
   sceneBtns.forEach((btn) => {
     const active = btn.dataset.sceneBtn === key;
     btn.classList.toggle('is-active', active);
@@ -50,6 +76,26 @@ sceneBtns.forEach((btn) => {
 });
 
 if (heroSection) {
+  // Keep autoplay running when the cursor is simply parked on the full-screen artwork.
+  heroSection.querySelectorAll('#hero-primary-cta, .hero-switcher').forEach(control => {
+    const updateHover = event => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = event.type === 'pointerenter';
+      scheduleScene();
+    };
+    control.addEventListener('pointerenter', updateHover);
+    control.addEventListener('pointerleave', updateHover);
+  });
+  flightReady.then(() => {
+    ready = true;
+    scheduleScene();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .5;
+    scheduleScene();
+  }, {threshold: .5}).observe(heroSection);
+  document.addEventListener('visibilitychange', scheduleScene);
+  reducedMotion.addEventListener('change', scheduleScene);
   heroSection.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') setHeroScene('immigration');
     if (e.key === 'ArrowRight') setHeroScene('holidays');
