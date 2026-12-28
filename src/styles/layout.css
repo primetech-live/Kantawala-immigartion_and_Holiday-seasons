@@ -168,4 +168,10 @@
 
 @media (max-width: 700px) {
   #office .footer-top { padding: 108px 6% 32px; }
+
+  #office .footer-skyline img {
+    /* Keep the Taj near the centre and leave room above Qutub Minar. */
+    width: 160%;
+    margin: -8% -34% calc(-0.3% - 1px) -26%;
+  }
 }
